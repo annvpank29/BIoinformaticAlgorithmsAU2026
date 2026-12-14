@@ -1,3 +1,6 @@
+import sys
+
+
 def nussinov(seq: str, min_loop: int = 3) -> list[tuple[int, int]]:
     """Return the base pairs of a maximum-pairing RNA secondary structure.
 
@@ -49,3 +52,19 @@ def nussinov(seq: str, min_loop: int = 3) -> list[tuple[int, int]]:
     traceback(0, n - 1)
     structure.sort()
     return structure
+
+
+def format_pairs(structure: list[tuple[int, int]]) -> str:
+    """Print base pairs as space-separated 1-based positions."""
+    return " ".join(f"{i} {j}" for i, j in structure)
+
+
+def main() -> None:
+    seq = sys.stdin.read().strip().split()
+    if not seq:
+        return
+    print(format_pairs(nussinov(seq[0])))
+
+
+if __name__ == "__main__":
+    main()

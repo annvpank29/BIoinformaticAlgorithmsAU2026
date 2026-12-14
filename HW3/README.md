@@ -49,6 +49,28 @@ score[i][j] = max(
 
 ## Запуск
 
+Чтение последовательности из stdin и печать результата:
+
+```bash
+python3 HW3/nussinov.py <<< "GGACC"
+```
+
+```text
+1 5
+```
+
+Если запускать как модуль из корня репозитория, то же самое:
+
+```bash
+echo "AAACAUGAGGAUUACCCAUGU" | python3 HW3/nussinov.py
+```
+
+```text
+3 21 4 20 5 19 6 18 7 17 9 16 10 15
+```
+
+Функцию `nussinov` можно использовать и как библиотечную:
+
 ```python
 from HW3.nussinov import nussinov
 
